@@ -1,0 +1,61 @@
+{
+  "expo": {
+    "name": "Trashcoon",
+    "slug": "trashcoon",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "trashcoon",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.trashcoon.app",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Trashcoon uses your location to show trash items nearby and to tag your posts with a location.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "Trashcoon uses your location to show trash items nearby.",
+        "NSCameraUsageDescription": "Trashcoon needs camera access to let you photograph items you're posting.",
+        "NSPhotoLibraryUsageDescription": "Trashcoon needs photo library access to let you select images for your posts."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "package": "com.trashcoon.app",
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE"
+      ]
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Trashcoon uses your location to show nearby trash items."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Trashcoon needs access to your photos to let you post trash items.",
+          "cameraPermission": "Trashcoon needs camera access to photograph items."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

@@ -205,3 +205,29 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# Node / React Native / Expo
+node_modules/
+mobile/node_modules/
+.expo/
+dist/
+mobile/dist/
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.orig.*
+web-build/
+.metro-health-check*
+
+# EAS / Expo
+.eas/
+eas.json.bak
+
+# Environment files (never commit secrets)
+.env
+.env.local
+.env.*.local
+backend/.env
+mobile/.env
