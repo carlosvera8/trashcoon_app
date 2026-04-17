@@ -4,7 +4,8 @@
  */
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { Alert, ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { useRef, useState } from 'react';
+import { Alert, Dimensions, Image, NativeScrollEvent, NativeSyntheticEvent, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 
 import { apiRequest } from '@/lib/api';
 import { useAuthStore } from '@/stores/authStore';
@@ -35,6 +36,59 @@ const STATUS_LABELS: Record<string, string> = {
   expired:   '⏰ Expired',
   removed:   '🗑️ Removed',
 };
+
+const { width: SCREEN_WIDTH } = Dimensions.get('window');
+
+function ImageCarousel({ images, fallbackIcon }: { images: string[]; fallbackIcon: string }) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const scrollRef = useRef<ScrollView>(null);
+
+  function handleScroll(e: NativeSyntheticEvent<NativeScrollEvent>) {
+    const index = Math.round(e.nativeEvent.contentOffset.x / (SCREEN_WIDTH - 32));
+    setActiveIndex(index);
+  }
+
+  if (images.length === 0) {
+    return (
+      <View className="bg-gray-100 mx-4 rounded-2xl h-56 items-center justify-center mb-4">
+        <Text className="text-6xl">{fallbackIcon}</Text>
+      </View>
+    );
+  }
+
+  return (
+    <View className="mb-4">
+      <ScrollView
+        ref={scrollRef}
+        horizontal
+        pagingEnabled
+        showsHorizontalScrollIndicator={false}
+        onMomentumScrollEnd={handleScroll}
+        style={{ marginHorizontal: 16 }}
+        contentContainerStyle={{ borderRadius: 16, overflow: 'hidden' }}
+      >
+        {images.map((uri, i) => (
+          <Image
+            key={i}
+            source={{ uri }}
+            style={{ width: SCREEN_WIDTH - 32, height: 224, borderRadius: 16 }}
+            resizeMode="cover"
+          />
+        ))}
+      </ScrollView>
+      {images.length > 1 && (
+        <View className="flex-row justify-center mt-2 gap-1">
+          {images.map((_, i) => (
+            <View
+              key={i}
+              className={`w-2 h-2 rounded-full ${i === activeIndex ? 'bg-brand-orange' : 'bg-gray-300'}`}
+            />
+          ))}
+        </View>
+      )}
+    </View>
+  );
+}
 
 export default function PostDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -84,11 +138,7 @@ export default function PostDetailScreen() {
         <Text className="text-brand-orange">← Back</Text>
       </TouchableOpacity>
 
-      {/* Image placeholder (carousel in Phase 5) */}
-      <View className="bg-gray-100 mx-4 rounded-2xl h-56 items-center justify-center mb-4">
-        <Text className="text-6xl">{post.category.icon}</Text>
-        <Text className="text-brand-grey text-sm mt-2">{post.image_urls.length} photo{post.image_urls.length !== 1 ? 's' : ''}</Text>
-      </View>
+      <ImageCarousel images={post.image_urls} fallbackIcon={post.category.icon} />
 
       <View className="px-4">
         {/* Status badge */}

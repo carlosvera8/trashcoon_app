@@ -209,6 +209,7 @@ __marimo__/
 # Node / React Native / Expo
 node_modules/
 mobile/node_modules/
+!mobile/lib/
 .expo/
 dist/
 mobile/dist/
